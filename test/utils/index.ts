@@ -2,13 +2,12 @@ import * as chai from 'chai'
 import chaiAsPromised from 'chai-as-promised'
 import chaiString from 'chai-string'
 import { ethers } from 'ethers'
-import { solidity } from 'ethereum-waffle'
 import { ethers as hethers } from 'hardhat'
 
 export const getChainId = async (): Promise<bigint> =>
   process.env.NET_ID ? BigInt(process.env.NET_ID) : (await hethers.provider.getNetwork()).chainId
 
-export const { assert, expect } = chai.use(chaiString).use(chaiAsPromised).use(solidity)
+export const { assert, expect } = chai.use(chaiString).use(chaiAsPromised)
 
 export function bytes32toAddress(bytes32: ethers.BytesLike): string {
   const paddedValue = ethers.zeroPadValue(bytes32, 32)
