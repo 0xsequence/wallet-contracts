@@ -1769,7 +1769,7 @@ contract('MainModule', (accounts: string[]) => {
                 '7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a1' +
                 signature.slice(prefix + 64)
               const tx = wallet.relayTransactions([{}], invalidSignature)
-              await expect(tx).to.be.reverted
+              await expect(tx).to.be.rejected
             })
 
             it('Should reject invalid v value', async () => {
@@ -1777,7 +1777,7 @@ contract('MainModule', (accounts: string[]) => {
               const prefix = mode.encodingOptions.forceDynamicEncoding ? 182 : 138
               const invalidSignature = signature.slice(0, prefix) + '1a' + signature.slice(prefix + 2)
               const tx = wallet.relayTransactions([{}], invalidSignature)
-              await expect(tx).to.be.reverted
+              await expect(tx).to.be.rejected
             })
           })
         })
