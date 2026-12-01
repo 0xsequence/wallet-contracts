@@ -34,7 +34,13 @@ import {
 } from './utils/sequence'
 import { SequenceWallet, StaticSigner } from './utils/wallet'
 
-contract('MainModule', (accounts: string[]) => {
+describe('MainModule', () => {
+  let accounts: string[]
+
+  before(async () => {
+    accounts = (await hethers.getSigners()).map(s => s.address)
+  })
+
   let context: SequenceContext
   let callReceiver: ContractType<typeof CallReceiverMock>
 

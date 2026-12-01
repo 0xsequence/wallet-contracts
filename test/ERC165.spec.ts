@@ -1,4 +1,5 @@
 import { ethers } from 'ethers'
+import { artifacts } from 'hardhat'
 import { ContractType, deploySequenceContext, ERC165CheckerMock, SequenceContext } from './utils/contracts'
 import { SequenceWallet } from './utils/wallet'
 import { expect, interfaceIdOf, randomHex } from './utils'
@@ -15,7 +16,7 @@ const interfaceIds = [
   'IModuleUpdate'
 ]
 
-contract('ERC165', () => {
+describe('ERC165', () => {
   let context: SequenceContext
   let erc165checker: ContractType<typeof ERC165CheckerMock>
   let wallet: SequenceWallet
@@ -33,7 +34,7 @@ contract('ERC165', () => {
   describe('Implement all interfaces for ERC165 on MainModule', () => {
     interfaceIds.forEach(element => {
       it(`Should return implements ${element} interfaceId`, async () => {
-        const interfaceId = interfaceIdOf(new ethers.Interface(artifacts.require(element).abi))
+        const interfaceId = interfaceIdOf(new ethers.Interface(artifacts.readArtifactSync(element).abi))
         expect(BigInt(interfaceId) === 0n).to.be.false
 
         const erc165result = await erc165checker.doesContractImplementInterface(wallet.address, interfaceId)
@@ -48,7 +49,7 @@ contract('ERC165', () => {
 
     interfaceIds.concat('IModuleAuthUpgradable').forEach(element => {
       it(`Should return implements ${element} interfaceId`, async () => {
-        const interfaceId = interfaceIdOf(new ethers.Interface(artifacts.require(element).abi))
+        const interfaceId = interfaceIdOf(new ethers.Interface(artifacts.readArtifactSync(element).abi))
         expect(BigInt(interfaceId) === 0n).to.be.false
 
         const erc165result = await erc165checker.doesContractImplementInterface(wallet.address, interfaceId)

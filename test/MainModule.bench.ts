@@ -22,7 +22,7 @@ function report(test: string, values: ethers.BigNumberish[]) {
   console.info(` -> ${test} runs: ${values.length} cost min: ${min.toString()} max: ${max.toString()} avg: ${avg.toString()}`)
 }
 
-contract('MainModule', () => {
+describe('MainModule', () => {
   let context: SequenceContext
 
   before(async () => {

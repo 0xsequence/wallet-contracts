@@ -4,7 +4,7 @@ import { expectToBeRejected } from './utils'
 import { deploySequenceContext, SequenceContext } from './utils/contracts'
 import { SequenceWallet } from './utils/wallet'
 
-contract('Chained signatures', (accounts: string[]) => {
+describe('Chained signatures', () => {
   let context: SequenceContext
 
   let wallet: SequenceWallet

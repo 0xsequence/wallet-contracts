@@ -3,7 +3,7 @@ import { deploySequenceContext, SequenceContext } from './utils/contracts'
 import { legacyTopology, merkleTopology, printTopology, toSimplifiedConfig } from './utils/sequence'
 import { SequenceWallet } from './utils/wallet'
 
-contract('MerkleSignatures', () => {
+describe('MerkleSignatures', () => {
   let context: SequenceContext
 
   before(async () => {
