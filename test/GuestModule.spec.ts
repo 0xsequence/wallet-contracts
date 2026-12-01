@@ -4,7 +4,7 @@ import { ethers } from 'ethers'
 import { CallReceiverMock, ContractType, GuestModule, HookCallerMock, MainModule } from './utils/contracts'
 import { applyTxDefaults, Transaction } from './utils/sequence'
 
-contract('GuestModule', () => {
+describe('GuestModule', () => {
   let guestModule: ContractType<typeof GuestModule>
   let callReceiver: ContractType<typeof CallReceiverMock>
   let hookCallerMock: ContractType<typeof HookCallerMock>

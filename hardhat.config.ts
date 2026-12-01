@@ -3,8 +3,6 @@ import { networkConfig } from './utils/config-loader'
 
 import '@nomicfoundation/hardhat-ethers'
 import '@nomicfoundation/hardhat-verify'
-import '@nomiclabs/hardhat-truffle5'
-import '@nomiclabs/hardhat-web3'
 import '@tenderly/hardhat-tenderly'
 
 import 'hardhat-gas-reporter'
@@ -46,7 +44,8 @@ const config: HardhatUserConfig = {
     avalancheFuji: networkConfig('avalanche-fuji'),
     ganache: ganacheNetwork,
     hardhat: {
-      blockGasLimit: 60000000
+      blockGasLimit: 60000000,
+      hardfork: 'shanghai'
     }
   },
   etherscan: {

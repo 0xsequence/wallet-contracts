@@ -3,7 +3,7 @@ import { ethers } from 'ethers'
 import { expect, expectStaticToBeRejected, randomHex } from './utils'
 import { ContractType, LibStringImp } from './utils/contracts'
 
-contract('LibString', () => {
+describe('LibString', () => {
   let libString: ContractType<typeof LibStringImp>
 
   before(async () => {

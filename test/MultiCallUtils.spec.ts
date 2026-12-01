@@ -5,7 +5,13 @@ import { getChainId, encodeError, expect, expectStaticToBeRejected } from './uti
 import { CallReceiverMock, ContractType, MultiCallUtils } from './utils/contracts'
 import { applyTxDefault, applyTxDefaults } from './utils/sequence'
 
-contract('Multi call utils', (accounts: string[]) => {
+describe('Multi call utils', () => {
+  let accounts: string[]
+
+  before(async () => {
+    accounts = (await hethers.getSigners()).map(s => s.address)
+  })
+
   let multiCall: ContractType<typeof MultiCallUtils>
   let callReceiver: ContractType<typeof CallReceiverMock>
 

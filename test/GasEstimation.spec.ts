@@ -20,7 +20,7 @@ function txBaseCost(data: ethers.BytesLike): number {
   return Number(bytes.reduce((p, c) => (c == 0 ? p + 4n : p + 16n), 0n) + 21000n)
 }
 
-contract('Estimate gas usage', () => {
+describe('Estimate gas usage', () => {
   let context: SequenceContext
 
   let gasEstimator: ContractType<typeof GasEstimator>

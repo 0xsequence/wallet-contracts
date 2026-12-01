@@ -5,7 +5,7 @@ import { addressOf } from './utils/sequence'
 import { expect, expectToBeRejected } from './utils'
 import { ContractType, Factory, ModuleMock } from './utils/contracts'
 
-contract('Factory', () => {
+describe('Factory', () => {
   let module: ContractType<typeof ModuleMock>
   let factory: ContractType<typeof Factory>
 

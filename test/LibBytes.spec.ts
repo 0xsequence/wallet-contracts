@@ -3,7 +3,7 @@ import { ethers } from 'ethers'
 import { expect, expectStaticToBeRejected, randomHex } from './utils'
 import { ContractType, LibBytesImpl, LibBytesPointerImpl } from './utils/contracts'
 
-contract('LibBytes', () => {
+describe('LibBytes', () => {
   let libBytes: ContractType<typeof LibBytesImpl>
   let libBytesPointer: ContractType<typeof LibBytesPointerImpl>
 
