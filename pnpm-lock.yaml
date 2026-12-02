@@ -1113,8 +1113,8 @@ packages:
   create-require@1.1.1:
     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
 
-  cross-spawn@7.1.0:
-    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crypt@0.0.2:
@@ -4324,7 +4324,7 @@ snapshots:
 
   create-require@1.1.1: {}
 
-  cross-spawn@7.1.0:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4629,7 +4629,7 @@ snapshots:
       '@eslint/eslintrc': 0.4.3
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.2
       debug: 4.3.4(supports-color@8.1.1)
       doctrine: 3.0.0
       enquirer: 2.4.1
@@ -4869,7 +4869,7 @@ snapshots:
 
   foreground-child@3.3.1:
     dependencies:
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   form-data@2.5.6:
