@@ -1,0 +1,3 @@
+# Workflows, Dependabot and the CI security gates: changes need a review from
+# the owners below once the default-branch ruleset requires code-owner review.
+/.github/ @0xsequence/core
