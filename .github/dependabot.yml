@@ -13,3 +13,16 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+  # GitHub Actions: version updates, so pinned commit SHAs stay current.
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        update-types: [minor, patch]
+        patterns: ["*"]
